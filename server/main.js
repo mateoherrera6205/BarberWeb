@@ -1,54 +1,25 @@
-import { Meteor } from "meteor/meteor";
-import { LinksCollection } from "/imports/api/links";
-import { Random } from "meteor/random";
+import { Meteor } from 'meteor/meteor';
 
-async function insertLink({ title, url }) {
-  await LinksCollection.insertAsync({ title, url, createdAt: new Date() });
-}
+// Autenticación
+import '/imports/api/usuarios/UsuarioMethods';
 
-Meteor.startup(async () => {
-  // If the Links collection is empty, add some data.
-  if ((await LinksCollection.find().countAsync()) === 0) {
-    await insertLink({
-      title: "Do the Tutorial",
-      url: "https://docs.meteor.com/tutorials/react/",
-    });
+// Importar métodos DDP y publicaciones de cada entidad
+import '/imports/api/servicios/ServicioMethods';
+import '/imports/api/servicios/ServicioPublications';
+import '/imports/api/servicios/ServicioRoutes';
 
-    await insertLink({
-      title: "Follow the Guide",
-      url: "https://docs.meteor.com/tutorials/application-structure/",
-    });
+import '/imports/api/barberos/BarberoMethods';
+import '/imports/api/barberos/BarberoPublications';
+import '/imports/api/barberos/BarberoRoutes';
 
-    await insertLink({
-      title: "Read the Docs",
-      url: "https://docs.meteor.com",
-    });
+import '/imports/api/clientes/ClienteMethods';
+import '/imports/api/clientes/ClientePublications';
+import '/imports/api/clientes/ClienteRoutes';
 
-    await insertLink({
-      title: "Discussions",
-      url: "https://forums.meteor.com",
-    });
+import '/imports/api/citas/CitaMethods';
+import '/imports/api/citas/CitaPublications';
+import '/imports/api/citas/CitaRoutes';
 
-    await insertLink({
-      title: "Join us on Discord",
-      url: "https://discord.gg/6mS3wHNg",
-    });
-
-    await insertLink({
-      title: "Deploying in Galaxy",
-      url: "https://www.meteor.com/hosting",
-    });
-  }
-
-  // We publish the entire Links collection to all clients.
-  // In order to be fetched in real-time to the clients
-  Meteor.publish("links", function () {
-    return LinksCollection.find();
-  });
-});
-
-Meteor.methods({
-  about() {
-    return `This is a Meteor application running React with React Router. this is a generated id: ${Random.id()}`;
-  },
+Meteor.startup(() => {
+  console.log('BarberMS Core iniciado');
 });
